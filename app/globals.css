@@ -1,4 +1,17 @@
 @import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: teal;
+  --color-secondary: teal;
+}
+@plugin "daisyui/theme" {
+  name: "dark";
+  --color-primary: teal;
+  --color-secondary: teal;
+  prefersdark: true;
+}
 
 :root {
   --background: #ffffff;
@@ -23,4 +36,66 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.math-text {
+  font-size: 22px;
+}
+
+/* Custom styles for MathQuill */
+.mathquill-editor .mq-editable-field {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: white;
+  color: black;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+}
+
+.mathquill-editor .mq-editable-field.mq-focused {
+  outline: 2px solid #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+  border-color: #4f46e5;
+}
+
+.mathquill-editor .mq-math-mode {
+  font-size: 1.1rem;
+}
+
+/* Make sure the cursor is visible */
+.mathquill-editor .mq-cursor {
+  border-left: 1px solid black;
+  margin-left: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Improve spacing */
+.mathquill-editor .mq-root-block {
+  padding: 0.25rem;
+}
+
+/* Fix for DaisyUI input styles conflicting with MathQuill */
+.mathquill-editor {
+  display: block;
+  width: 100%;
+}
+
+/* Ensure proper height */
+.mathquill-editor .mq-editable-field {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+/* Fraction styling */
+.mathquill-editor .mq-fraction {
+  font-size: 1.1em;
+}
+
+/* Ensure proper spacing for operators */
+.mathquill-editor .mq-binary-operator {
+  padding: 0 0.2em;
 }
